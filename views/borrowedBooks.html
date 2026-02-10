@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Borrowed Books</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Borrowed Books List</h1>
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>User Email</th>
+                    <th>Book Title</th>
+                    <th>Borrow Date</th>
+                    <th>Return Date</th>
+                </tr>
+            </thead>
+            <tbody id="borrowedBooksTable">
+                <!-- Data will be populated here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function fetchBorrowedBooks() {
+            const res = await fetch('/borrowed-books/data');
+            const data = await res.json();
+
+            const tableBody = document.getElementById('borrowedBooksTable');
+            tableBody.innerHTML = '';
+
+            data.forEach(record => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${record.user_name}</td>
+                    <td>${record.user_email}</td>
+                    <td>${record.book_title}</td>
+                    <td>${record.borrow_date}</td>
+                    <td>${record.return_date || 'Not returned yet'}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        window.onload = fetchBorrowedBooks;
+    </script>
+</body>
+</html>
